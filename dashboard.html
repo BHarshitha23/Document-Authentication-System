@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2 id="welcome">🎉 Welcome, Harshitha@12 🎊</h2>
+    <button id="logout">Logout 🔒</button>
+  </div>
+
+  <script>
+    // simple guard
+    const logged = localStorage.getItem('isLoggedIn') === 'true';
+    if (!logged) {
+      location.href = 'index.html';
+    } else {
+      const name = localStorage.getItem('username') || 'User';
+      document.getElementById('welcome').textContent = `Welcome ${name} 🎉`;
+    }
+
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('username');
+      // keep "rememberUser" if user checked remember
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
